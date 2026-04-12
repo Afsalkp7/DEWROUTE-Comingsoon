@@ -1,60 +1,489 @@
 <!DOCTYPE html>
-<html lang="en">
+
+<html class="dark" lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dewroute | Coming Soon</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;family=Inter:wght@300..700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-highest": "#262626",
+                        "on-tertiary-container": "#005f2f",
+                        "on-tertiary-fixed": "#004a23",
+                        "tertiary-fixed": "#6bfe9c",
+                        "tertiary-container": "#6bfe9c",
+                        "on-primary": "#5e5f60",
+                        "primary-fixed-dim": "#dcdddd",
+                        "tertiary-dim": "#5bef90",
+                        "background": "#0e0e0e",
+                        "secondary": "#e3e2e2",
+                        "error": "#ff716c",
+                        "secondary-fixed-dim": "#d5d4d4",
+                        "inverse-on-surface": "#565554",
+                        "on-secondary": "#515252",
+                        "on-background": "#ffffff",
+                        "error-container": "#9f0519",
+                        "outline-variant": "#494847",
+                        "tertiary-fixed-dim": "#5bef90",
+                        "on-tertiary-fixed-variant": "#006a35",
+                        "secondary-dim": "#d5d4d4",
+                        "on-primary-container": "#212323",
+                        "surface-container": "#1a1919",
+                        "inverse-primary": "#5e5f60",
+                        "on-surface-variant": "#adaaaa",
+                        "primary": "#f9f9f9",
+                        "surface-variant": "#262626",
+                        "inverse-surface": "#fcf8f8",
+                        "secondary-container": "#464747",
+                        "on-secondary-container": "#d0d0d0",
+                        "tertiary": "#c3ffcd",
+                        "on-surface": "#ffffff",
+                        "on-error": "#490006",
+                        "error-dim": "#d7383b",
+                        "primary-container": "#a0a1a1",
+                        "surface-tint": "#f9f9f9",
+                        "on-secondary-fixed": "#3e3f40",
+                        "surface-container-lowest": "#000000",
+                        "primary-dim": "#ebebeb",
+                        "surface-bright": "#2c2c2c",
+                        "surface-container-low": "#131313",
+                        "surface": "#0e0e0e",
+                        "on-primary-fixed": "#434545",
+                        "on-error-container": "#ffa8a3",
+                        "primary-fixed": "#ebebeb",
+                        "on-primary-fixed-variant": "#5f6161",
+                        "surface-container-high": "#201f1f",
+                        "outline": "#777575",
+                        "on-secondary-fixed-variant": "#5b5c5c",
+                        "secondary-fixed": "#e3e2e2",
+                        "on-tertiary": "#006834",
+                        "surface-dim": "#0e0e0e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+        }
+
+        .editorial-text-overlap {
+            text-shadow: 0 0 40px rgba(195, 255, 205, 0.15);
+        }
+
+        .glass-card {
+            background: rgba(38, 38, 38, 0.6);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(195, 255, 205, 0.1);
+        }
+    </style>
 </head>
-<body class="bg-[#020617] text-slate-200 antialiased min-h-screen flex flex-col items-center justify-between px-6 py-12 overflow-hidden">
 
-    <div class="fixed inset-0 -z-10">
-        <div class="absolute top-[-10%] left-[-10%] w-[60%] h-[60%] bg-teal-500/10 rounded-full blur-[120px] animate-pulse-slow"></div>
-        <div class="absolute bottom-[-10%] right-[-10%] w-[60%] h-[60%] bg-blue-600/10 rounded-full blur-[120px] animate-pulse-slow"></div>
-    </div>
-
-    <header class="flex items-center space-x-3">
-        <div class="w-12 h-12 bg-gradient-to-tr from-teal-400 to-blue-600 rounded-xl flex items-center justify-center shadow-lg shadow-teal-500/20">
-            <svg class="h-7 w-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
-            </svg>
+<body class="bg-background text-on-background font-body selection:bg-tertiary selection:text-on-tertiary">
+    <!-- TopNavBar -->
+    <header class="w-full top-0 sticky z-50 bg-[#0e0e0e] dark:bg-[#0e0e0e]">
+        <div
+            class="flex justify-between items-center px-8 py-6 max-w-screen-2xl mx-auto font-['Space_Grotesk'] tracking-tight">
+            <div class="text-2xl font-bold tracking-tighter text-[#f9f9f9]">Dewroute</div>
+            <nav class="hidden md:flex items-center space-x-12">
+                <a class="text-[#c3ffcd] border-b-2 border-[#c3ffcd] pb-1 hover:text-[#c3ffcd] transition-colors duration-300"
+                    href="#">Home</a>
+                <a class="text-[#f9f9f9] opacity-70 hover:text-[#c3ffcd] transition-colors duration-300" href="#">About
+                    Us</a>
+                <a class="text-[#f9f9f9] opacity-70 hover:text-[#c3ffcd] transition-colors duration-300"
+                    href="#">Contact</a>
+            </nav>
+            <div class="flex items-center gap-6">
+                <button
+                    class="bg-[#f9f9f9] text-[#5e5f60] px-6 py-2 rounded-sm font-bold Active:scale-95 transition-transform hover:bg-[#c3ffcd] transition-colors duration-300">
+                    Register Now
+                </button>
+            </div>
         </div>
-        <span class="text-3xl font-bold tracking-tight text-white">Dewroute</span>
     </header>
+    <main>
+        <!-- Hero Section: Editorial Impact -->
+        <section
+            class="relative min-h-[819px] flex flex-col justify-center px-8 max-w-screen-2xl mx-auto py-24 overflow-hidden">
+            <div class="absolute top-0 right-0 w-1/2 h-full opacity-100 pointer-events-none">
+                <img alt="Cybernetic grid and digital flow" class="w-full h-full object-contain"
+                    data-alt="abstract digital matrix with neon green light trails flowing through dark geometric structures in a high-tech laboratory setting"
+                    src="./hero-removebg-preview.png" />
+            </div>
+            <div class="relative z-10 max-w-4xl">
+                <span class="font-headline text-gray-500 uppercase tracking-widest text-sm mb-6 block">Our
+                    Manifesto</span>
+                <h1
+                    class="font-headline text-6xl md:text-8xl font-bold tracking-tighter leading-[0.9] text-primary mb-12">
+                    LEARN<br />
+                    <span class="text-transparent" style="-webkit-text-stroke: 1px #f9f9f9;">BUILD</span> <br />
+                    LAUNCH.
+                </h1>
+                <p class="font-body text-xl md:text-2xl text-on-surface-variant max-w-2xl leading-relaxed">
+                    Real-World Tech Skills Through Self-Discovery.
+                </p>
+            </div>
+        </section>
+        <!-- Philosophy: The Self-Learning Anchor -->
+        <section class="bg-surface-container-low py-32 px-8">
+            <div class="max-w-screen-2xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-16 items-center">
+                <div class="md:col-span-5">
+                    <div class="relative aspect-square rounded-lg overflow-hidden border-0">
+                        <img alt="Professional working in server room "
+                            class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700 rounded-lg"
+                            data-alt="close-up of professional engineer hands working on complex fiber optic cables in a dimly lit high-end data center with green status lights"
+                            src="_.jpeg" />
+                    </div>
+                </div>
+                <div class="md:col-span-7">
+                    <h2 class="font-headline text-4xl md:text-5xl font-bold mb-10 text-primary tracking-tight">The
+                        Self-Learning Paradigm</h2>
+                    <div class="space-y-8">
+                        <div class="p-8 bg-surface-container rounded-sm transition-all hover:bg-surface-bright">
+                            <h3 class="font-headline text-2xl text-gray-500 mb-4 flex items-center gap-3">
+                                <span class="material-symbols-outlined">terminal</span>
+                                Autonomy First
+                            </h3>
+                            <p class="text-on-surface-variant leading-relaxed">
+                                Spoon-feeding is the enemy of innovation. Our curriculum is designed to push you into
+                                the deep end, providing the documentation and tools to build your own bridge back to the
+                                shore.
+                            </p>
+                        </div>
+                        <div class="p-8 bg-surface-container rounded-sm transition-all hover:bg-surface-bright">
+                            <h3 class="font-headline text-2xl text-gray-500 mb-4 flex items-center gap-3">
+                                <span class="material-symbols-outlined">track_changes</span>
+                                Strict Personalized Guidance
+                            </h3>
+                            <p class="text-on-surface-variant leading-relaxed">
+                                Self-learning doesn't mean learning alone. Every student is paired with a mentor for
+                                rigorous, uncompromising feedback on real-world system designs and security protocols.
+                            </p>
+                        </div>
+                        <div class="p-8 bg-surface-container rounded-sm transition-all hover:bg-surface-bright">
+                            <h3 class="font-headline text-2xl text-gray-500 mb-4 flex items-center gap-3">
+                                <span class="material-symbols-outlined">rocket_launch</span>
+                                Industry Placement
+                            </h3>
+                            <p class="text-on-surface-variant leading-relaxed">
+                                We don't just hand you a certificate. By completing real-world sprints and defending
+                                your code in professional reviews, you build a portfolio that proves your worth. Ready
+                                to clear
+                                technical interviews and ship production code on day one.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Mentors: The High-End Expertise -->
+        <section class="py-32 px-8 max-w-screen-2xl mx-auto">
+            <div class="mb-20">
+                <h2 class="font-headline text-headline-sm uppercase tracking-widest text-gray-500 mb-4">The Workflow
+                </h2>
+                <h3 class="font-headline text-4xl md:text-6xl font-bold tracking-tighter text-primary">A Non-Linear Path
+                    to Mastery</h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 h-auto md:h-[500px]">
+                <!-- Step 1: Explore -->
+                <div
+                    class="md:col-span-4 bg-surface-container-low p-10 flex flex-col justify-between border border-outline-variant/5 group hover:border-tertiary/20 transition-all">
+                    <div>
+                        <span
+                            class="font-headline text-6xl font-bold text-outline-variant/20 group-hover:text-tertiary/20 transition-colors">01</span>
+                        <h4 class="font-headline text-3xl font-bold text-primary mt-4 mb-6">Explore</h4>
+                        <p class="text-on-surface-variant text-lg leading-relaxed">Receive weekly complex tasks without
+                            hand-holding. Research, dissect, and map out your own solutions like a lead engineer.</p>
+                    </div>
+                    <div
+                        class="flex items-center gap-3 text-gray-500 font-headline font-bold uppercase text-sm tracking-widest">
+                        <span class="material-symbols-outlined" data-icon="terminal">terminal</span>
+                        Weekly Problem Sets
+                    </div>
+                </div>
+                <!-- Step 2: Build -->
+                <div
+                    class="md:col-span-4 bg-surface-container p-10 flex flex-col justify-between relative overflow-hidden group">
+                    <div class="relative z-10">
+                        <span class="font-headline text-6xl font-bold text-outline-variant/20">02</span>
+                        <h4 class="font-headline text-3xl font-bold text-primary mt-4 mb-6">Build</h4>
+                        <p class="text-on-surface-variant text-lg leading-relaxed">Execute your solution. Self-learn the
+                            required tooling and implement features that meet real-world production standards.</p>
+                    </div>
+                    <div
+                        class="relative z-10 flex items-center gap-3 text-gray-500 font-headline font-bold uppercase text-sm tracking-widest">
+                        <span class="material-symbols-outlined" data-icon="memory">memory</span>
+                        Deep Execution
+                    </div>
+                    <div
+                        class="absolute bottom-0 right-0 w-32 h-32 bg-tertiary/5 blur-3xl group-hover:bg-tertiary/10 transition-all">
+                    </div>
+                </div>
+                <!-- Step 3: Review -->
+                <div
+                    class="md:col-span-4 bg-surface-container-highest p-10 flex flex-col justify-between border border-outline-variant/5 group">
+                    <div>
+                        <span class="font-headline text-6xl font-bold text-outline-variant/20">03</span>
+                        <h4 class="font-headline text-3xl font-bold text-primary mt-4 mb-6">Review</h4>
+                        <p class="text-on-surface-variant text-lg leading-relaxed">1-on-1 teardowns with industry
+                            professionals. We don't just check if it works; we check if it's scalable and maintainable.
+                        </p>
+                    </div>
+                    <div
+                        class="flex items-center gap-3 text-gray-500 font-headline font-bold uppercase text-sm tracking-widest">
+                        <span class="material-symbols-outlined" data-icon="forum">forum</span>
+                        Expert Feedback
+                    </div>
+                </div>
+            </div>
+        </section>
 
-    <main class="flex flex-col items-center text-center max-w-2xl">
-        <div class="inline-block px-5 py-1.5 mb-8 rounded-full border border-slate-800 bg-slate-900/50 text-[10px] font-bold uppercase tracking-[0.2em] text-teal-400">
-            IT Development Institution
-        </div>
-        
-        <h1 class="text-5xl md:text-6xl font-extrabold text-white mb-6 tracking-tight">
-            Dewroute is <br>
-            <span class="text-gradient">Coming Soon</span>
-        </h1>
-        
-        <p class="text-slate-400 text-lg md:text-xl leading-relaxed font-light max-w-md">
-            Empowering the next generation of IT developers with cutting-edge training and real-world mastery.
-        </p>
+        <!-- Course Section: MERN -->
+        <section class="py-24 md:py-32 bg-surface-container-low border-b border-outline-variant/30">
+            <div class="max-w-screen-2xl mx-auto px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <div class="lg:col-span-7">
+                        <div
+                            class="aspect-[16/10] bg-surface relative border border-outline-variant/40 overflow-hidden">
+                            <img class="w-full h-full object-cover rounded-2xl opacity-80 grayscale"
+                                data-alt="Technical architectural pencil drawing of a complex server network cluster with fine thread-like connections and structural annotations"
+                                src="./web.jpeg" />
+                            <div class="absolute inset-0 bg-gradient-to-tr from-surface/40 to-transparent"></div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5 lg:pl-12">
+                        <div
+                            class="inline-block px-3 py-1 bg-primary text-black text-[10px] font-label font-bold tracking-widest uppercase mb-6">
+                            Course 01</div>
+                        <h2 class="text-4xl font-headline font-bold tracking-tight mb-6 uppercase">MERN Stack
+                            Engineering</h2>
+                        <p class="text-lg text-on-surface-variant mb-8 leading-relaxed">
+                            Beyond CRUD. We focus on **architectural backend** design, React rendering **performance**,
+                            and the development of **scalable systems** that survive high-concurrency environments.
+                        </p>
+                        <ul class="space-y-4 mb-10 font-label text-sm uppercase tracking-wider">
+                            <li class="flex items-center gap-3"><span class="h-1.5 w-1.5 bg-primary"></span> Distributed
+                                System Design</li>
+                            <li class="flex items-center gap-3"><span class="h-1.5 w-1.5 bg-primary"></span> Query
+                                Optimization &amp; Aggregation</li>
+                            <li class="flex items-center gap-3"><span class="h-1.5 w-1.5 bg-primary"></span>
+                                Micro-frontend Architecture</li>
+                        </ul>
+                        <button
+                            class="group flex items-center gap-4 text-gray-500 font-headline font-bold uppercase tracking-widest">
+                            Review Syllabus
+                            <span
+                                class="material-symbols-outlined transition-transform group-hover:translate-x-2">arrow_forward</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Course Section: Flutter -->
+        <section class="py-24 md:py-32 bg-surface">
+            <div class="max-w-screen-2xl mx-auto px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <div class="lg:col-span-5 order-2 lg:order-1 lg:pr-12">
+                        <div
+                            class="inline-block px-3 py-1 bg-primary text-black text-[10px] font-label font-bold tracking-widest uppercase mb-6">
+                            Course 02</div>
+                        <h2 class="text-4xl font-headline font-bold tracking-tight mb-6 uppercase">Advanced Flutter
+                            Development</h2>
+                        <p class="text-lg text-on-surface-variant mb-8 leading-relaxed">
+                            Cross-platform mastery. Delve into **custom animations** using the Skia engine and implement
+                            **deep hardware integration** for professional-grade mobile applications.
+                        </p>
+                        <ul class="space-y-4 mb-10 font-label text-sm uppercase tracking-wider">
+                            <li class="flex items-center gap-3"><span class="h-1.5 w-1.5 bg-primary"></span> Native
+                                Bridge Implementation</li>
+                            <li class="flex items-center gap-3"><span class="h-1.5 w-1.5 bg-primary"></span> Skia Shader
+                                Programming</li>
+                            <li class="flex items-center gap-3"><span class="h-1.5 w-1.5 bg-primary"></span> Complex
+                                State Management Layers</li>
+                        </ul>
+                        <button
+                            class="group flex items-center gap-4 text-gray-500 font-headline font-bold uppercase tracking-widest">
+                            Review Syllabus
+                            <span
+                                class="material-symbols-outlined transition-transform group-hover:translate-x-2">arrow_forward</span>
+                        </button>
+                    </div>
+                    <div class="lg:col-span-7 order-1 lg:order-2">
+                        <div
+                            class="aspect-[16/10] bg-surface-container rounded-2xl relative border border-outline-variant/40 overflow-hidden">
+                            <img class="w-full h-full object-cover  opacity-80 grayscale"
+                                data-alt="Minimalist pencil sketch of a mobile device interface showing internal structural layers and animation pathways in a technical draft style"
+                                src="./app.jpeg" />
+                            <div class="absolute inset-0 bg-gradient-to-tl from-surface/40 to-transparent"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-24 md:py-40 bg-black text-white overflow-hidden relative">
+            <!-- Asymmetric background lines -->
+            <div class="absolute top-0 right-0 w-px h-full bg-white/10 translate-x-[-100px]"></div>
+            <div class="absolute top-1/2 left-0 w-full h-px bg-white/10"></div>
+            <div class="max-w-screen-2xl mx-auto px-8 relative">
+                <div class="max-w-2xl">
+                    <h2
+                        class="text-5xl md:text-7xl font-headline font-bold tracking-tighter mb-12 uppercase leading-none">
+                        The Dewroute <br />Difference</h2>
+                    <p class="text-xl md:text-2xl text-on-primary font-light leading-relaxed mb-16 opacity-80">
+                        Education isn't about lectures; it's about the feedback loop. Every line of code you write is
+                        scrutinized by industry veterans.
+                    </p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-px bg-white/10 border border-white/10">
+                    <div class="bg-black p-12 hover:bg-stone-900 transition-colors">
+                        <span class="material-symbols-outlined text-4xl mb-8"
+                            style="font-variation-settings: 'FILL' 0;">terminal</span>
+                        <h3 class="text-xl font-headline font-bold uppercase mb-4">Pro Code Review</h3>
+                        <p class="text-on-primary opacity-60">Direct, asynchronous feedback on every pull request by
+                            engineering leads.</p>
+                    </div>
+                    <div class="bg-black p-12 hover:bg-stone-900 transition-colors border-l border-white/10">
+                        <span class="material-symbols-outlined text-4xl mb-8"
+                            style="font-variation-settings: 'FILL' 0;">architecture</span>
+                        <h3 class="text-xl font-headline font-bold uppercase mb-4">Pattern First</h3>
+                        <p class="text-on-primary opacity-60">We teach the 'Why' before the 'How'. Design patterns over
+                            syntax shortcuts.</p>
+                    </div>
+                    <div class="bg-black p-12 hover:bg-stone-900 transition-colors border-l border-white/10">
+                        <span class="material-symbols-outlined text-4xl mb-8"
+                            style="font-variation-settings: 'FILL' 0;">history_edu</span>
+                        <h3 class="text-xl font-headline font-bold uppercase mb-4">Blueprint Method</h3>
+                        <p class="text-on-primary opacity-60">Coursework structured like a real engineering sprint with
+                            clear milestones.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- CTA: The Final Push -->
+        <!-- Social / Instagram -->
+        <section class="py-32 px-8 bg-background relative overflow-hidden">
+            <div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.03]">
+                <span class="font-headline text-[30vw] font-black tracking-tighter">DEWROUTE</span>
+            </div>
+            <div class="max-w-4xl mx-auto text-center relative z-10">
+                <h2 class="font-headline text-4xl md:text-5xl font-bold text-primary mb-8 tracking-tight">Witness the
+                    Growth</h2>
+                <p class="text-xl text-on-surface-variant mb-12">See our students' daily progress, technical deep-dives,
+                    and community highlights.</p>
+                <a class="inline-flex items-center gap-4 bg-primary text-on-primary px-12 py-5 rounded-sm font-headline font-bold text-xl active:scale-95 transition-all"
+                    href="https://instagram.com/dewroute" target="_blank">
+                    Follow @dewroute
+                    <span class="material-symbols-outlined" data-icon="open_in_new">open_in_new</span>
+                </a>
+            </div>
+        </section>
     </main>
-
-    <footer class="w-full max-w-xs flex flex-col items-center">
-        <div class="flex space-x-8 mb-10">
-            <a href="#" class="text-slate-400 hover:text-teal-400 transition-colors">
-                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg>
-            </a>
-            <a href="#" class="text-slate-400 hover:text-teal-400 transition-colors">
-                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-            </a>
-            <a href="#" class="text-slate-400 hover:text-teal-400 transition-colors">
-                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.382 1.235-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.839 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-            </a>
+    <!-- Footer -->
+    <footer class="bg-black border-t border-[#494847]/15">
+        <div class="max-w-[1440px] mx-auto py-20 px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-12">
+                <!-- Logo & Objectives Section -->
+                <div class="md:col-span-5 space-y-8">
+                    <div class="flex items-center gap-4">
+                        <img alt="Dewroute Logo" class="h-12 w-auto"
+                            src="./IMG_4218.JPG" />
+                        <span class="text-2xl font-black text-[#f9f9f9] tracking-tighter uppercase">Dewroute</span>
+                    </div>
+                    <div class="space-y-4">
+                        
+                        <p class="text-[#f9f9f9]/70 text-lg font-body leading-relaxed max-w-sm">
+                            Building self-reliant developers through architectural thinking.
+                        </p>
+                    </div>
+                    <div class="flex gap-6">
+                        <a class="text-[#f9f9f9]/50 hover:text-[#f9f9f9] transition-colors" href="#"><span
+                                class="material-symbols-outlined">public</span></a>
+                        <a class="text-[#f9f9f9]/50 hover:text-[#f9f9f9] transition-colors" href="#"><span
+                                class="material-symbols-outlined">mail</span></a>
+                    </div>
+                </div>
+                <!-- Quick Links -->
+                <div class="md:col-span-3 space-y-6">
+                    <!-- <h4 class="text-[#f9f9f9]/30 text-xs font-label uppercase tracking-[0.2em]">Navigation</h4> -->
+                    <ul class="space-y-4">
+                        <li><a class="text-[#f9f9f9]/60 hover:text-[#f9f9f9] font-medium transition-colors"
+                                href="#">Home</a></li>
+                        <li><a class="text-[#f9f9f9]/60 hover:text-[#f9f9f9] font-medium transition-colors"
+                                href="#">About Us</a></li>
+                        <li><a class="text-[#f9f9f9]/60 hover:text-[#f9f9f9] font-medium transition-colors"
+                                href="#">Contact</a></li>
+                        
+                    </ul>
+                </div>
+                <!-- Contact & Addresses -->
+                <div class="md:col-span-4 space-y-8">
+                    <!-- <h4 class="text-[#f9f9f9]/30 text-xs font-label uppercase tracking-[0.2em]">Our Locations</h4> -->
+                    <div class="space-y-6">
+                        <div class="flex gap-4">
+                            <div class="h-px w-6 bg-outline-variant/30 mt-3"></div>
+                            <div class="space-y-1">
+                                <p class="text-[#f9f9f9] font-bold text-sm">Operations Hub</p>
+                                <p class="text-[#f9f9f9]/50 text-sm leading-relaxed">
+                                    Dewroute, Bypass road, Perinthalmanna, Malappuram,<br />Kerala, India 679322
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="h-px w-6 bg-outline-variant/30 mt-3"></div>
+                            <div class="space-y-1">
+                                <p class="text-[#f9f9f9] font-bold text-sm">Connect Us</p>
+                                <p class="text-[#f9f9f9]/50 text-sm leading-relaxed">
+                                    +91 7994462926 <br />
+                                    +91 9961362926 <br />
+                                    connect@dewrote.in
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div
+                class="mt-20 pt-8 border-t border-[#494847]/10 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-[#f9f9f9]/40 font-['Inter'] text-xs uppercase tracking-[0.2em]">© 2026 Dewroute. All
+                    rights reserved.</p>
+                <div class="flex gap-8 text-[#f9f9f9]/40 text-xs uppercase tracking-[0.2em]">
+                    <a class="hover:text-[#f9f9f9] transition-colors" href="https://www.instagram.com/dewroute">Instagram</a>
+                    <a class="hover:text-[#f9f9f9] transition-colors" href="https://www.linkedin.com/company/dewroute">LinkedIn</a>
+                </div>
+            </div>
         </div>
-        <p class="text-slate-500 text-[10px] uppercase tracking-[0.2em] text-center leading-loose">
-            © 2024 Dewroute IT Institution. <br class="sm:hidden"> All rights reserved.
-        </p>
     </footer>
-
 </body>
+
 </html>
